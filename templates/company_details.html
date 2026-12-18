@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details - PEPC CRM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>PEPC CRM</h2>
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/add-company">Add Company</a>
+        <a href="/contacts">Contacts</a>
+        <a href="/add-contact">Add Contact</a>
+        <a href="#">Excel Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <h1>{{ company.company_name }}</h1>
+            <p>Company profile and contact information</p>
+        </div>
+
+        <div class="card">
+            <h3>Company Information</h3>
+
+            <p><strong>Membership Year:</strong>
+                {{ company.membership_year or '-' }}</p>
+
+            <p><strong>Category:</strong>
+                {{ company.category or '-' }}</p>
+
+            <p><strong>Turnover:</strong>
+                {{ company.turnover or '-' }}</p>
+
+            <p><strong>Address:</strong>
+                {{ company.address or '-' }}</p>
+
+            <p><strong>City:</strong>
+                {{ company.city or '-' }}</p>
+
+            <p><strong>State:</strong>
+                {{ company.state or '-' }}</p>
+
+            <a href="{{ url_for('edit_company', company_id=company.company_id) }}">
+                Edit Company
+            </a>
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h3>Contact Persons ({{ contacts|length }})</h3>
+
+            <div style="overflow-x:auto;">
+
+                <table width="100%" cellpadding="12"
+                       cellspacing="0"
+                       style="border-collapse:collapse; margin-top:15px;">
+
+                    <thead>
+                        <tr style="background:#172b4d; color:white;">
+                            <th align="left">Name</th>
+                            <th align="left">Designation</th>
+                            <th align="left">Department</th>
+                            <th align="left">Email</th>
+                            <th align="left">Mobile</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for contact in contacts %}
+                        <tr style="border-bottom:1px solid #ddd;">
+                            <td>{{ contact.contact_name }}</td>
+                            <td>{{ contact.designation or '-' }}</td>
+                            <td>{{ contact.department or '-' }}</td>
+                            <td>{{ contact.email or '-' }}</td>
+                            <td>{{ contact.mobile or '-' }}</td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="5" align="center">
+                                No contacts available for this company.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <br>
+
+            <a href="{{ url_for('add_contact', company_id=company.company_id) }}">Add Contact Person</a>
+
+        </div>
+
+        <br>
+
+        <a href="/companies">← Back to Companies</a>
+
+    </div>
+
+</body>
+</html>

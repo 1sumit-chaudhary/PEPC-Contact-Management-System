@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - PEPC CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content" style="margin-left:0; max-width:400px; margin:100px auto;">
+
+    <h1>PEPC CRM Login</h1>
+    <p>Please enter your login credentials.</p>
+
+    {% if error %}
+        <div style="background:#f8d7da; color:#842029; padding:12px; margin:15px 0; border-radius:5px;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST" action="/login">
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

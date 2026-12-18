@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Company - PEPC CRM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>PEPC CRM</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/add-company">Add Company</a>
+        <a href="#">Contacts</a>
+        <a href="#">Excel Management</a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <h1>Edit Company</h1>
+            <p>Update company information</p>
+        </div>
+
+        {% if error %}
+            <p style="color:red; margin-bottom:15px;">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <div class="card">
+
+            <form method="POST">
+
+                <label>Company Name *</label>
+                <input type="text"
+                       name="company_name"
+                       value="{{ company.company_name }}"
+                       required>
+
+                <label>Membership Year</label>
+                <input type="text"
+                       name="membership_year"
+                       value="{{ company.membership_year or '' }}">
+
+                <label>Company Category</label>
+                <input type="text"
+                       name="category"
+                       value="{{ company.category or '' }}">
+
+                <label>Turnover</label>
+                <input type="text"
+                       name="turnover"
+                       value="{{ company.turnover or '' }}">
+
+                <label>Address</label>
+                <textarea name="address" rows="3">{{ company.address or '' }}</textarea>
+
+                <label>City</label>
+                <input type="text"
+                       name="city"
+                       value="{{ company.city or '' }}">
+
+                <label>State</label>
+                <input type="text"
+                       name="state"
+                       value="{{ company.state or '' }}">
+
+                <button type="submit">Update Company</button>
+
+                <a href="/companies">Cancel</a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

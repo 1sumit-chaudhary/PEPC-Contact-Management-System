@@ -1,0 +1,22 @@
+# Private data and backups
+backups/
+excel_files/
+*.xlsx
+*.sql
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# System files
+.DS_Store
+Thumbs.db

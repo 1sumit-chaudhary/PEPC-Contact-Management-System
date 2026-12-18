@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Contact - PEPC CRM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>PEPC CRM</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/add-company">Add Company</a>
+        <a href="/contacts">Contacts</a>
+        <a href="#">Excel Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <h1>Add New Contact</h1>
+            <p>Enter the contact person's details</p>
+        </div>
+
+        <div class="card">
+
+            {% if error %}
+                <p style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            {% if success %}
+                <p style="color:green;">{{ success }}</p>
+            {% endif %}
+
+            <form method="POST" action="/add-contact">
+
+                <label>Select Company *</label>
+
+              <select name="company_id" required>
+  	 	 <option value="">Select Company</option>
+
+   		 {% for company in companies %}
+    	 	   <option value="{{ company.company_id }}"
+          	  {% if selected_company_id == company.company_id %}selected{% endif %}>
+          	  {{ company.company_name }}
+       		 </option>
+   		 {% endfor %}
+			</select>
+
+                <label>Contact Person Name *</label>
+                <input type="text"
+                       name="contact_name"
+                       placeholder="Enter contact name"
+                       required>
+
+                <label>Designation</label>
+                <input type="text"
+                       name="designation"
+                       placeholder="Enter designation">
+
+                <label>Department</label>
+                <input type="text"
+                       name="department"
+                       placeholder="Enter department">
+
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter email address">
+
+                <label>Mobile Number</label>
+                <input type="text"
+                       name="mobile"
+                       placeholder="Enter mobile number">
+
+                <label>Alternate Mobile Number</label>
+                <input type="text"
+                       name="alternate_mobile"
+                       placeholder="Enter alternate mobile number">
+
+                <button type="submit">Save Contact</button>
+
+                <a href="/contacts">Cancel</a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

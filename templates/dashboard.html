@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PEPC Contact Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+    <h2>PEPC CRM</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/companies">Companies</a>
+    <a href="/add-company">Add Company</a>
+    <a href="/contacts">Contacts</a>
+    <a href="/add-contact">Add Contact</a>
+    <a href="/export-excel">Export Excel</a>
+    <a href="/logout">Logout</a>
+
+</div>
+
+
+    <!-- Main Dashboard -->
+    <div class="main">
+
+        <div class="header">
+
+            <h1>Dashboard</h1>
+
+            <p>Welcome to PEPC Contact Management System</p>
+
+        </div>
+
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Companies</h3>
+
+                <p class="count">
+                    {{ total_companies }}
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Total Contacts</h3>
+
+                <p class="count">
+                    {{ total_contacts }}
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Membership Records</h3>
+
+                <p class="count">
+                    {{ membership_records }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Database Error Message -->
+        {% if error %}
+
+            <div style="color: red; margin-top: 20px;">
+                Database Error: {{ error }}
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Contact - PEPC CRM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>PEPC CRM</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/add-company">Add Company</a>
+        <a href="/contacts">Contacts</a>
+        <a href="#">Excel Management</a>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <h1>Edit Contact</h1>
+            <p>Update contact person information</p>
+        </div>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <div class="card">
+
+            <form method="POST">
+
+                <label>Company</label>
+
+                <select name="company_id" required>
+                    {% for company in companies %}
+                    <option value="{{ company.company_id }}"
+                        {% if company.company_id == contact.company_id %}
+                            selected
+                        {% endif %}>
+                        {{ company.company_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Contact Person Name *</label>
+                <input type="text"
+                       name="contact_name"
+                       value="{{ contact.contact_name }}"
+                       required>
+
+                <label>Designation</label>
+                <input type="text"
+                       name="designation"
+                       value="{{ contact.designation or '' }}">
+
+                <label>Department</label>
+                <input type="text"
+                       name="department"
+                       value="{{ contact.department or '' }}">
+
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       value="{{ contact.email or '' }}">
+
+                <label>Mobile Number</label>
+                <input type="text"
+                       name="mobile"
+                       value="{{ contact.mobile or '' }}">
+
+                <label>Alternate Mobile Number</label>
+                <input type="text"
+                       name="alternate_mobile"
+                       value="{{ contact.alternate_mobile or '' }}">
+
+                <button type="submit">Update Contact</button>
+
+                <a href="/contacts">Cancel</a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

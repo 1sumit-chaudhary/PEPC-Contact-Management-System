@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Company - PEPC CRM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>PEPC CRM</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/companies">Companies</a>
+        <a href="/add-company">Add Company</a>
+        <a href="/contacts">Contacts</a>
+        <a href="/import-excel">Excel Management</a>
+
+    </div>
+
+
+    <div class="main">
+
+        <div class="header">
+
+            <h1>Add New Company</h1>
+
+            <p>Enter company information below</p>
+
+        </div>
+
+
+        {% if success %}
+            <p style="color: green; margin-bottom: 20px;">
+                {{ success }}
+            </p>
+        {% endif %}
+
+
+        {% if error %}
+            <p style="color: red; margin-bottom: 20px;">
+                {{ error }}
+            </p>
+        {% endif %}
+
+
+        <div class="card">
+
+            <form method="POST">
+
+                <label>Company Name *</label>
+                <input type="text" name="company_name" required>
+
+
+		<label>Membership Year</label>
+
+		<select name="membership_year" class="form-control">
+ 		   <option value="" disabled selected>Select Financial Year</option>
+
+  		  {% for year in range(2020, 2035) %}
+       		 <option value="{{ year }}-{{ '%02d' % ((year + 1) % 100) }}">
+         	   FY {{ year }}-{{ '%02d' % ((year + 1) % 100) }}
+       		 </option>
+    		{% endfor %}
+		</select>
+
+
+		<label>Category</label>
+<select name="category" id="category" class="form-control" required>
+    <option value="" disabled selected>Select Category</option>
+    <option value="Civil Construction / Turnkey Engineering Projects">
+        Civil Construction / Turnkey Engineering Projects
+    </option>
+    <option value="Consultancy & Engineering Services">
+        Consultancy & Engineering Services
+    </option>
+    <option value="Project Construction Items (PCI)">
+        Project Construction Items (PCI)
+    </option>
+    <option value="MSME">MSME</option>
+</select>
+
+<label>Membership Fee</label>
+<select name="turnover" id="membership_fee" class="form-control" required>
+    <option value="" disabled selected>Select Membership Fee</option>
+</select>
+
+
+                <label>Address</label>
+                <textarea name="address" rows="3"></textarea>
+
+
+                <label>City</label>
+                <input type="text" name="city">
+
+
+                <label>State</label>
+                <input type="text" name="state">
+
+
+                <button type="submit">Save Company</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+<script>
+
+const categorySelect = document.getElementById("category");
+const feeSelect = document.getElementById("membership_fee");
+
+const membershipFees = {
+    "Civil Construction / Turnkey Engineering Projects": [
+        ["105000.00", "1,05,000.00"],
+        ["155000.00", "1,55,000.00"],
+        ["205000.00", "2,05,000.00"],
+        ["255000.00", "2,55,000.00"]
+    ],
+
+    "Consultancy & Engineering Services": [
+        ["43000.00", "43,000.00"],
+        ["63000.00", "63,000.00"],
+        ["103000.00", "1,03,000.00"],
+        ["153000.00", "1,53,000.00"],
+        ["203000.00", "2,03,000.00"],
+        ["253000.00", "2,53,000.00"]
+    ],
+
+    "Project Construction Items (PCI)": [
+        ["13500.00", "13,500.00"],
+        ["16000.00", "16,000.00"],
+        ["21000.00", "21,000.00"],
+        ["31000.00", "31,000.00"],
+        ["36000.00", "36,000.00"],
+        ["41000.00", "41,000.00"]
+    ],
+
+    "MSME": [
+        ["2360.00", "2,360.00"],
+        ["7080.00", "7,080.00"]
+    ]
+};
+
+categorySelect.addEventListener("change", function () {
+    const selectedCategory = this.value;
+
+    feeSelect.innerHTML =
+        '<option value="" disabled selected>Select Membership Fee</option>';
+
+    const fees = membershipFees[selectedCategory] || [];
+
+    fees.forEach(function (fee) {
+        const option = document.createElement("option");
+        option.value = fee[0];
+        option.textContent = fee[1];
+        feeSelect.appendChild(option);
+    });
+});
+</script>
+
+</body>
+</html>

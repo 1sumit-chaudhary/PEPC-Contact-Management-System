@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Import Excel - PEPC CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>PEPC CRM</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/companies">Companies</a>
+    <a href="/add-company">Add Company</a>
+    <a href="/contacts">Contacts</a>
+    <a href="/add-contact">Add Contact</a>
+    <a href="/export-excel">Export Excel</a>
+</div>
+
+<div class="main-content">
+
+    <h1>Import Excel Data</h1>
+
+{% if error %}
+    <div style="background:#f8d7da; color:#842029; padding:15px; margin:15px 0; border-radius:5px;">
+        <strong>Import Failed:</strong> {{ error }}
+    </div>
+{% endif %}
+
+
+{% if result %}
+    <div style="background:#d1e7dd; color:#0f5132; padding:20px; margin:15px 0; border-radius:5px;">
+        <h3>Excel Import Completed!</h3>
+
+        <p>Companies Added: {{ result.companies_added }}</p>
+        <p>Existing Companies: {{ result.companies_existing }}</p>
+        <p>Contacts Added: {{ result.contacts_added }}</p>
+        <p>Duplicate Contacts Skipped: {{ result.contacts_skipped }}</p>
+        <p>Rejected Rows: {{ result.rejected_rows }}</p>
+    </div>
+
+    {% if result.rejected_details %}
+        <h3>Rejected Row Details</h3>
+
+        <table style="width:100%; border-collapse:collapse; margin-top:15px;">
+            <thead>
+                <tr style="background:#e9ecef;">
+                    <th style="padding:10px; border:1px solid #ddd;">Sheet</th>
+                    <th style="padding:10px; border:1px solid #ddd;">Excel Row</th>
+                    <th style="padding:10px; border:1px solid #ddd;">Company</th>
+                    <th style="padding:10px; border:1px solid #ddd;">Reason</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in result.rejected_details %}
+                    <tr>
+                        <td style="padding:10px; border:1px solid #ddd;">{{ item.sheet }}</td>
+                        <td style="padding:10px; border:1px solid #ddd;">{{ item.row }}</td>
+                        <td style="padding:10px; border:1px solid #ddd;">{{ item.company or "-" }}</td>
+                        <td style="padding:10px; border:1px solid #ddd;">{{ item.reason }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endif %}
+
+
+
+    <p>Upload your PEPC CRM Excel workbook.</p>
+
+    <form method="POST" action="/import-excel" enctype="multipart/form-data">
+
+        <label>Select Excel File</label>
+
+        <input type="file"
+               name="excel_file"
+               accept=".xlsx"
+               required>
+
+        <button type="submit">Upload Excel</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
